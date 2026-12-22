@@ -1,53 +1,53 @@
 window.media-win,
 window.media-win.background {
-    background-color: rgba(15, 23, 42, 0.92);
-    color: #ffffff;
+    background-color: @slick_bg;
+    color: @slick_fg;
     font-family: "DejaVu Sans", sans-serif;
 }
 
 .media-topbar {
-    background-color: rgba(15, 23, 42, 0.72);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: @slick_glass;
+    border-bottom: 1px solid @slick_border;
     padding: 8px 14px;
 }
 
 .media-title {
     font-size: 13px;
     font-weight: 700;
-    color: #ffffff;
+    color: @slick_fg;
 }
 
 .media-meta {
     font-size: 11.5px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.70);
+    color: @slick_muted;
 }
 
 .media-pill-bar {
-    background-color: rgba(15, 23, 42, 0.80);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: @slick_glass;
+    border: 1px solid @slick_border;
     border-radius: 999px;
     padding: 6px 10px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    box-shadow: inset 0 1px 0 @slick_highlight;
 }
 
 .media-btn {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: @slick_surface;
     background-image: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow: inset 0 1px 0 @slick_highlight;
+    border: 1px solid @slick_border;
     border-radius: 999px;
     min-height: 30px;
     min-width: 30px;
     padding: 0 12px;
-    color: #ffffff;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 600;
 }
 
 .media-btn:hover {
-    background-color: rgba(255, 255, 255, 0.22);
-    border-color: rgba(255, 255, 255, 0.42);
+    background-color: @slick_surface_hover;
+    border-color: @slick_border_strong;
 }
 
 .media-btn:disabled {
@@ -57,15 +57,15 @@ window.media-win.background {
 .media-zoom-lbl {
     font-size: 12px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.88);
+    color: @slick_fg;
     min-width: 48px;
 }
 
 .media-error {
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: @slick_surface;
+    border: 1px solid @slick_border;
     border-radius: 18px;
     padding: 18px 22px;
-    color: rgba(255, 255, 255, 0.86);
+    color: @slick_muted;
     font-size: 13px;
 }

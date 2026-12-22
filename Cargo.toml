@@ -10,3 +10,4 @@ path = "src/main.rs"
 [dependencies]
 gtk4 = { version = "0.9", features = ["v4_14"] }
 gif = "0.13"
+slick-theme = { path = "../slick-theme" }

@@ -5,14 +5,14 @@ use std::process::Command;
 use std::rc::Rc;
 use std::time::Duration;
 
-use gtk4::gdk::{self, Key, MemoryFormat, MemoryTexture, Texture};
+use gtk4::gdk::{Key, MemoryFormat, MemoryTexture, Texture};
 use gtk4::gio;
 use gtk4::glib;
 use gtk4::prelude::*;
 use gtk4::{
-    Align, Application, ApplicationWindow, Box as GtkBox, Button, ContentFit, CssProvider,
-    EventControllerKey, EventControllerScroll, EventControllerScrollFlags, GestureDrag, Label,
-    Orientation, Overlay, Picture, PolicyType, ScrolledWindow, Video,
+    Align, Application, ApplicationWindow, Box as GtkBox, Button, ContentFit, EventControllerKey,
+    EventControllerScroll, EventControllerScrollFlags, GestureDrag, Label, Orientation, Overlay,
+    Picture, PolicyType, ScrolledWindow, Video,
 };
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -353,39 +353,8 @@ fn apply_wallpaper(path: &Path) {
     let _ = Command::new("sh").args(["-c", &cmd]).spawn();
 }
 
-fn load_theme() {
-    let base = std::env::var_os("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            std::env::var_os("HOME")
-                .map(PathBuf::from)
-                .unwrap_or_default()
-                .join(".config")
-        });
-    let is_light = fs::read_to_string(base.join("slickos/theme"))
-        .unwrap_or_default()
-        .trim()
-        == "light";
-    if let Some(settings) = gtk4::Settings::default() {
-        settings.set_gtk_application_prefer_dark_theme(!is_light);
-    }
-    let provider = CssProvider::new();
-    provider.load_from_string(if is_light {
-        include_str!("style_light.css")
-    } else {
-        include_str!("style.css")
-    });
-    if let Some(display) = gdk::Display::default() {
-        gtk4::style_context_add_provider_for_display(
-            &display,
-            &provider,
-            gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
-    }
-}
-
 fn build_ui(app: &Application, start_path: PathBuf) {
-    load_theme();
+    let _theme = slick_theme::install_and_watch(include_str!("style.css"));
 
     let (items, index) = collect_siblings(&start_path);
 
