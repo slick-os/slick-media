@@ -1,0 +1,12 @@
+[package]
+name = "slick-media"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "slick-media"
+path = "src/main.rs"
+
+[dependencies]
+gtk4 = { version = "0.9", features = ["v4_14"] }
+gif = "0.13"
