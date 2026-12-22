@@ -11,8 +11,8 @@ use gtk4::glib;
 use gtk4::prelude::*;
 use gtk4::{
     Align, Application, ApplicationWindow, Box as GtkBox, Button, ContentFit, CssProvider,
-    EventControllerKey, EventControllerScroll, EventControllerScrollFlags, Label, Orientation,
-    Overlay, Picture, PolicyType, ScrolledWindow, Video,
+    EventControllerKey, EventControllerScroll, EventControllerScrollFlags, GestureDrag, Label,
+    Orientation, Overlay, Picture, PolicyType, ScrolledWindow, Video,
 };
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -223,6 +223,34 @@ fn make_scroller(pic: &Picture) -> ScrolledWindow {
     scroll.set_hexpand(true);
     scroll.set_vexpand(true);
     scroll.set_child(Some(pic));
+
+    let drag = GestureDrag::new();
+    drag.set_button(1);
+    let start_pos = Rc::new(Cell::new((0.0_f64, 0.0_f64)));
+
+    let sc_b = scroll.clone();
+    let sp_b = Rc::clone(&start_pos);
+    drag.connect_drag_begin(move |_, _, _| {
+        let h = sc_b.hadjustment().value();
+        let v = sc_b.vadjustment().value();
+        sp_b.set((h, v));
+        sc_b.set_cursor_from_name(Some("grabbing"));
+    });
+
+    let sc_u = scroll.clone();
+    let sp_u = Rc::clone(&start_pos);
+    drag.connect_drag_update(move |_, dx, dy| {
+        let (sh, sv) = sp_u.get();
+        sc_u.hadjustment().set_value(sh - dx);
+        sc_u.vadjustment().set_value(sv - dy);
+    });
+
+    let sc_e = scroll.clone();
+    drag.connect_drag_end(move |_, _, _| {
+        sc_e.set_cursor_from_name(None);
+    });
+
+    scroll.add_controller(drag);
     scroll
 }
 
